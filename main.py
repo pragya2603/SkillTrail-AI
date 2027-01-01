@@ -28,10 +28,14 @@ MODEL_NAME = "gemini-3.5-flash-lite"
 @st.cache_resource
 def gemini_client():
     key = os.getenv("GEMINI_API_KEY")
+
+    if not key:
+        try:
+            key = st.secrets.get("GEMINI_API_KEY")
+        except Exception:
+            key = None
+
     return genai.Client(api_key=key) if key else None
-
-
-client = gemini_client()
 
 
 # =========================================================
